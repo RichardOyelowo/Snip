@@ -1,11 +1,11 @@
 import pytest
 import pytest_asyncio
-from httpx import AsyncClient, ASGITransport
-from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+from app.database import Base, get_session
 from app.main import app
 from app.utils import verify_header
-from app.database import Base, get_session
 
 DATABASE_URL = "sqlite+aiosqlite:///./test.db"
 
@@ -35,8 +35,7 @@ async def client(db_setup):
         async with test_session() as session:
             yield session
 
-    app.dependency_overrides[get_session] = get_test_session  
-
+    app.dependency_overrides[get_session] = get_test_session
 
     # passes as verify header for admin routes
     async def bypass_header():
@@ -44,7 +43,9 @@ async def client(db_setup):
 
     app.dependency_overrides[verify_header] = bypass_header
 
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+    async with AsyncClient(
+        transport=ASGITransport(app=app), base_url="http://test"
+    ) as c:
         yield c
 
     app.dependency_overrides.clear()
