@@ -3,9 +3,9 @@ import os
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import create_async_engine
 
-from app.database import Base, get_session
+from app.database import Base, get_session, session_factory
 from app.main import app
 from app.utils import verify_header
 
@@ -21,7 +21,7 @@ TEST_DATABASE_URL = os.getenv(
 # concurrency test fires 100 requests at once and they have to queue on
 # the pool the way they would in production.
 test_engine = create_async_engine(TEST_DATABASE_URL)
-test_session = async_sessionmaker(test_engine, expire_on_commit=False)
+test_session = session_factory(test_engine)
 
 
 @pytest_asyncio.fixture(scope="session", loop_scope="session")
