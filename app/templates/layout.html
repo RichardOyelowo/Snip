@@ -1,38 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Snip{% endblock %}</title>
-    <meta name="description" content="A URL shortener. Paste a long address, get a short one. No account.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/styles.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
-    <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
-    <link rel="manifest" href="/assets/favicon/site.webmanifest">
-    <meta name="apple-mobile-web-app-title" content="Snip">
-    <meta name="theme-color" content="#f5f3ee">
-</head>
-<body>
-    <header class="header">
-        <div class="wrap header-inner">
-            <a class="wordmark" href="/">Snip</a>
-            <span class="label">URL shortener</span>
-        </div>
-    </header>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <main class="wrap main">
-        {% block body %}{% endblock %}
-    </main>
+        <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png">
+        <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+        <link rel="manifest" href="/assets/favicon/site.webmanifest"> 
 
-    <footer class="footer">
-        <div class="wrap footer-inner">
-            <span>Richard Oyelowo</span>
-            <a href="https://github.com/RichardOyelowo/Snip">Source on GitHub</a>
+        <meta name="apple-mobile-web-app-title" content="Snip">
+        <link rel="stylesheet" href="/assets/styles.css">        
+        <title>{% block title %}Snip — URL Shortener{% endblock %}</title>
+    </head>
+
+    <body>
+        <div class="body-container">
+            <div class="bg-grid"></div>
+            <div class="bg-glow"></div>
+
+            <nav>
+                <div class="logo"><a href="/"><img src="/assets/logo-nobg.svg" height="40" alt="snip."></a></div>
+                <div class="nav-tag">URL Shortener</div>
+            </nav>
+
+            {% block body %}{% endblock %}
+
+            <footer>
+                <p>Built with love for development by Richard Oyelowo</p>
+            </footer>
         </div>
-    </footer>
-</body>
+    </body>
 </html>

@@ -1,9 +1,8 @@
-import re
 import pytest
 
 
 def short_code_from(response) -> str:
-    return re.search(r"http://test/([0-9A-Za-z]+)", response.text).group(1)
+    return response.text.split("http://test/")[1].split("<")[0]
 
 
 @pytest.mark.asyncio

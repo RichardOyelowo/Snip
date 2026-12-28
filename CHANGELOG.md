@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1] - 2026-12-28
+
+### Changed
+
+- The original frontend is back: templates, stylesheet, logo files and thumbnail as they were in 1.1.0. The 1.2.0 restyle is reverted in full.
+- Kept from 1.2.0: the session fix for link creation and the security headers on every response.
+
 ## [1.2.0] - 2026-12-28
 
 ### Fixed
