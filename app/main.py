@@ -10,6 +10,7 @@ from app.utils import verify_header
 from app.models import Link, Click
 from app.database import engine
 import os
+import secrets
 
 
 app = FastAPI()
@@ -34,7 +35,9 @@ class AdminAuth(AuthenticationBackend):
 
         admin_password = os.getenv("ADMIN_PASSWORD")
 
-        if username == "admin" and admin_password and password == admin_password:
+        if not admin_password or not isinstance(password, str):
+            return False
+        if username == "admin" and secrets.compare_digest(password.encode(), admin_password.encode()):
             request.session["token"] = "authenticated"
             return True
         return False
