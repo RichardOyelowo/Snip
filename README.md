@@ -111,10 +111,15 @@ app/
   routers/admin.py   JSON admin API
   utils/shortener.py base62 encode and decode
   utils/auth.py      X-Admin-Key dependency
-  templates/, static/
+  templates/         layout, the form, the result, not found
+  static/styles.css  every colour, font, size and space in :root, dark via prefers-color-scheme
 migrations/          Alembic
 tests/
 ```
+
+## Frontend
+
+Three server-rendered pages and one stylesheet. Every colour, font, size and space is a custom property in `:root`; a `prefers-color-scheme: dark` block redefines the same names, so no rule has a dark variant of its own. Headings are Newsreader, text is Schibsted Grotesk, the short link is monospace. The page divides with hairlines, not boxes, and the only script is the copy button. Every response carries `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy`, and `Strict-Transport-Security` when served over HTTPS.
 
 ## Limitations
 

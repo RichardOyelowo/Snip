@@ -1,53 +1,34 @@
 {% extends "layout.html" %}
 
 {% block body %}
-    <main class="hero">
-        <div class="eyebrow">// free & instant</div>
-        <h1>Long URLs,<br><span>Snipped</span>.</h1>
-        <p class="subtitle">Paste any URL and get a clean, shareable short link in seconds. No account needed.</p>
+    <section class="hero">
+        <h1>A short link for a long address.</h1>
+        <p class="lede">Paste the address, get a link a few characters long. No account, and the link does not expire.</p>
 
-        <div class="form-wrap">
-            <form action="/links/" method="post">
-                <div class="input-row">
-                    <input type="url" name="original_url" autofocus required
-                     placeholder="https://your-very-long-url.com/goes/here"/>
-                    <button type="submit">Snip it →</button>
-                </div>
-            </form>
-            <p class="form-hint">Free to use · No sign-up · Links never expire</p>
-        </div>
+        <form class="shorten" action="/links/" method="post">
+            <label for="original_url">Address to shorten</label>
+            <div class="row">
+                <input id="original_url" type="url" name="original_url" autofocus required
+                       autocomplete="off" spellcheck="false"
+                       placeholder="https://example.com/a/very/long/path?with=parameters">
+                <button class="button" type="submit">Shorten</button>
+            </div>
+            <p class="hint">The same address always gets the same short link.</p>
+        </form>
+    </section>
 
-        <div class="stats">
-            <div class="stat">
-                <div class="stat-num">∞</div>
-                <div class="stat-label">Links</div>
-            </div>
-            <div class="stat">
-                <div class="stat-num">0s</div>
-                <div class="stat-label">Sign-up time</div>
-            </div>
-            <div class="stat">
-                <div class="stat-num">100%</div>
-                <div class="stat-label">Free</div>
-            </div>
+    <dl class="facts">
+        <div>
+            <dt>The code</dt>
+            <dd>The row id in base62, so <code>/1</code> is the first link and codes grow one character at a time. There is no random string to collide.</dd>
         </div>
-    </main>
-
-    <div class="steps">
-        <div class="step">
-            <div class="step-num">01</div>
-            <div class="step-title">Paste</div>
-            <div class="step-desc">Drop your long URL into the box above</div>
+        <div>
+            <dt>Clicks</dt>
+            <dd>Counted in SQL with a single update, so two visits at the same instant both count. The test suite sends 100 at once and checks for 100.</dd>
         </div>
-        <div class="step">
-            <div class="step-num">02</div>
-            <div class="step-title">Snip</div>
-            <div class="step-desc">Get a clean short link instantly</div>
+        <div>
+            <dt>Redirect</dt>
+            <dd>302, every time, so the browser asks again and the count stays honest. A code that does not exist is a 404.</dd>
         </div>
-        <div class="step">
-            <div class="step-num">03</div>
-            <div class="step-title">Share</div>
-            <div class="step-desc">Copy and share anywhere you want</div>
-        </div>
-    </div>
+    </dl>
 {% endblock %}

@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.2.0] - 2026-12-28
+
+### Fixed
+
+- Creating a link failed with `MissingGreenlet` outside the test suite. 1.1.0 dropped the `refresh` after commit, and the application's session factory still expired attributes on commit while the tests' did not. The factory now lives in `app.database.session_factory` with `expire_on_commit=False`, and the tests build their session from the same function.
+
+### Changed
+
+- The frontend is rebuilt: one stylesheet with every value in `:root`, a dark theme from `prefers-color-scheme`, serif headings, hairlines instead of panels, the short link in monospace with a copy button. The background grid, glow, fake statistics and step cards are gone. The home page states how codes, clicks and redirects work instead.
+- The not found page says what went wrong and links home. It still returns 404.
+- Tests read the short code with a regular expression, since the result page now carries the link in both `href` and text.
+
+### Added
+
+- Security headers on every response: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and `Strict-Transport-Security` over HTTPS. Two tests cover them and the 404 page.
+
+### Removed
+
+- The two logo SVGs in `app/static`. The header is a wordmark.
+
 ## [1.1.0] - 2026-12-28
 
 ### Fixed

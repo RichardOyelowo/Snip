@@ -1,63 +1,53 @@
 {% extends "layout.html" %}
 
+{% block title %}Snip: your short link{% endblock %}
+
 {% block body %}
-    <div class="result-page">
-        <div class="checkmark">✓</div>
-        <h1 class="result-heading">Link <span style="color:#e6be64">snipped.</span></h1>
-        <p class="result-sub">Your short URL is ready to share</p>
+    <section class="result">
+        <h1>Here is your link.</h1>
 
-        <div class="link-box">
-            <span class="link-icon">⌁</span>
-            <span class="link-text" id="short-url">{{ link }}</span>
-            <button class="copy-btn" id="copy-btn">Copy</button>
+        <div class="short">
+            <div class="row">
+                <a id="short-url" href="{{ link }}">{{ link }}</a>
+                <button class="button button-quiet" id="copy-btn" type="button">Copy</button>
+            </div>
         </div>
 
-        <div class="result-actions">
-            <a href="/" class="btn-ghost">← Shorten another</a>
-        </div>
+        <p class="after"><a href="/">Shorten another address</a></p>
 
         <script>
-            document.getElementById('copy-btn').addEventListener('click', function () {
-                const btn = this;
-                const text = document.getElementById('short-url').textContent.trim();
+            (function () {
+                var btn = document.getElementById("copy-btn");
+                var text = document.getElementById("short-url").textContent.trim();
 
-                if (navigator.clipboard && window.isSecureContext) {
-                    navigator.clipboard.writeText(text)
-                        .then(() => showCopied(btn))
-                        .catch(() => fallbackCopy(text, btn));
-                } else {
-                    fallbackCopy(text, btn);
-                }
-            });
+                btn.addEventListener("click", function () {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        navigator.clipboard.writeText(text).then(done, fallback);
+                    } else {
+                        fallback();
+                    }
+                });
 
-            function fallbackCopy(text, btn) {
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                textarea.style.position = 'fixed';
-                textarea.style.opacity = '0';
-                document.body.appendChild(textarea);
-                textarea.select();
-
-                try {
-                    document.execCommand('copy');
-                    showCopied(btn);
-                } catch (err) {
-                    console.error('Copy failed', err);
+                function fallback() {
+                    var area = document.createElement("textarea");
+                    area.value = text;
+                    area.style.position = "fixed";
+                    area.style.opacity = "0";
+                    document.body.appendChild(area);
+                    area.select();
+                    try { document.execCommand("copy"); done(); } catch (err) { btn.textContent = "Select and copy"; }
+                    document.body.removeChild(area);
                 }
 
-                document.body.removeChild(textarea);
-            }
-
-            function showCopied(btn) {
-                btn.textContent = '✓ Copied';
-                btn.classList.add('copied');
-
-                setTimeout(() => {
-                    btn.textContent = 'Copy';
-                    btn.classList.remove('copied');
-                }, 2000);
-            }
+                function done() {
+                    btn.textContent = "Copied";
+                    btn.classList.add("copied");
+                    setTimeout(function () {
+                        btn.textContent = "Copy";
+                        btn.classList.remove("copied");
+                    }, 2000);
+                }
+            })();
         </script>
-    </div>
+    </section>
 {% endblock %}
-

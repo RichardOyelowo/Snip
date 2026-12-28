@@ -1,3 +1,4 @@
+import re
 import asyncio
 
 import pytest
@@ -12,7 +13,7 @@ async def test_concurrent_redirects_never_lose_a_click(client):
     updates here.
     """
     response = await client.post("/links/", data={"original_url": "https://example.com"})
-    code = response.text.split("http://test/")[1].split("<")[0]
+    code = re.search(r"http://test/([0-9A-Za-z]+)", response.text).group(1)
 
     results = await asyncio.gather(
         *(client.get(f"/{code}", follow_redirects=False) for _ in range(100))

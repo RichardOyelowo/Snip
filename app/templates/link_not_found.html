@@ -1,6 +1,11 @@
 {% extends "layout.html" %}
+
+{% block title %}Snip: no such link{% endblock %}
+
 {% block body %}
-   <div class="result-page">
-        <h1 class="result-heading">Link <span style="color:#e6be64">Not Found.</span></h1>
-    </div>
+    <section class="result">
+        <h1>No link at that address.</h1>
+        <p class="lede">The code after the slash does not match a link. Codes are case sensitive.</p>
+        <p class="after"><a href="/">Shorten an address</a></p>
+    </section>
 {% endblock %}
